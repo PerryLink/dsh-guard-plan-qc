@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-guard-plan-qc-hero-en-dark.webp">
-  <img src="docs/assets/dsh-guard-plan-qc-hero-en-light.webp" width="100%" alt="dsh-guard-plan-qc: o nome e as frases de valor à esquerda; à direita, uma tabela de configuração de equipamentos de proteção cuja célula de quantidade diz «several» e não é analisada como número; abaixo, o cartão do achado GP-002 (linha 1 · Qty · warn) e a nota skipped[] 5: cada entrada omitida ou sem diferenças fica explicada e o veredito fica com o revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-en-light.webp" width="100%" alt="dsh-guard-plan-qc: o nome e as frases de valor à esquerda; à direita, uma tabela de configuração de equipamentos de proteção cuja célula de quantidade diz «several» e não é analisada como número; abaixo, o cartão do achado GP-002 (linha 1 · Qty · warn) e a nota skipped[] 5: cada entrada omitida ou sem diferenças fica explicada e o veredito fica com o revisor">
 </picture>
 
 # dsh-guard-plan-qc
@@ -47,11 +47,11 @@ Não julga se um equipamento concreto é a proteção correta frente a um perigo
 - **O que recebe**: uma lista de «que linha, que coluna, o que falta e como corrigir»; cada verificação que não pôde ser executada é listada em `skipped` com o motivo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-guard-plan-qc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-guard-plan-qc-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-guard-plan-qc: à esquerda o lado da expectativa (declarações de cabeçalho mais requiredFields, factors e requiredCategories); à direita o lado real (rows[] com uma coluna por linha); ao centro, seis placas de regra ligadas às linhas que comparam — GP-001 e GP-004 cruzam os dois lados, GP-002 e GP-005 ficam dentro de uma linha, GP-003 e GP-006 param em skipped porque as suas listas vêm vazias; as saídas são issues[] e skipped[], e o veredito fica com o revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-guard-plan-qc: à esquerda o lado da expectativa (declarações de cabeçalho mais requiredFields, factors e requiredCategories); à direita o lado real (rows[] com uma coluna por linha); ao centro, seis placas de regra ligadas às linhas que comparam — GP-001 e GP-004 cruzam os dois lados, GP-002 e GP-005 ficam dentro de uma linha, GP-003 e GP-006 param em skipped porque as suas listas vêm vazias; as saídas são issues[] e skipped[], e o veredito fica com o revisor">
 </picture>
 
-![dsh-guard-plan-qc: execução real de terminal](docs/assets/dsh-guard-plan-qc-demo.gif)
+![dsh-guard-plan-qc: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

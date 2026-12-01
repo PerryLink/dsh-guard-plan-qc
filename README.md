@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-guard-plan-qc-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-guard-plan-qc-hero-zh-light.webp" width="100%" alt="dsh-guard-plan-qc 配图：左列是插件名与价值句；右侧是一份劳动防护用品配置表——安全帽那行的配置数量写着「若干」，放大后解析不出数字，下方是 GP-002 的差异卡（第 1 行 · 配置数量 · warn）与 skipped[] 5 的说明：未执行与无差异逐条写明，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-zh-light.webp" width="100%" alt="dsh-guard-plan-qc 配图：左列是插件名与价值句；右侧是一份劳动防护用品配置表——安全帽那行的配置数量写着「若干」，放大后解析不出数字，下方是 GP-002 的差异卡（第 1 行 · 配置数量 · warn）与 skipped[] 5 的说明：未执行与无差异逐条写明，结论留给审核人">
 </picture>
 
 # dsh-guard-plan-qc
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-guard-plan-qc
 
 ## 它是什么
 
-![dsh-guard-plan-qc 真实终端运行](docs/assets/dsh-guard-plan-qc-demo.gif)
+![dsh-guard-plan-qc 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -53,8 +53,8 @@ dsh plugin --profile <name> add dsh-guard-plan-qc
 - **它交什么**：一份「哪一行、哪一栏、差什么、怎么补」的清单；没能执行的检查逐条列入 `skipped` 并写明原因。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-guard-plan-qc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-guard-plan-qc-flow-v5-light.svg" width="100%" alt="dsh-guard-plan-qc 结构图：左侧是表头声明与规则参数（requiredFields、factors、requiredCategories），右侧是行内容 rows[] 的栏目表；中间六块规则牌以跨栏线相连——GP-001、GP-004 跨两侧读取，GP-002、GP-005 在行内自洽，GP-003、GP-006 因清单出厂为空停在 skipped；出口是 issues[] 与 skipped[] 两条，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-flow-v5-light.svg" width="100%" alt="dsh-guard-plan-qc 结构图：左侧是表头声明与规则参数（requiredFields、factors、requiredCategories），右侧是行内容 rows[] 的栏目表；中间六块规则牌以跨栏线相连——GP-001、GP-004 跨两侧读取，GP-002、GP-005 在行内自洽，GP-003、GP-006 因清单出厂为空停在 skipped；出口是 issues[] 与 skipped[] 两条，结论留给审核人">
 </picture>
 
 ## 三步上手

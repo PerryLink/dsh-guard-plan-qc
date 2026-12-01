@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-guard-plan-qc-hero-en-dark.webp">
-  <img src="docs/assets/dsh-guard-plan-qc-hero-en-light.webp" width="100%" alt="dsh-guard-plan-qc: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर संरक्षण उपकरणों की कॉन्फ़िगरेशन तालिका जिसका मात्रा-कक्ष «several» लिखता है और संख्या के रूप में पढ़ा नहीं जाता; नीचे GP-002 का अंतर-कार्ड (पंक्ति 1 · Qty · warn) और skipped[] 5 की टिप्पणी — हर छोड़ी गई या बिना अंतर वाली प्रविष्टि का कारण लिखा है, निर्णय समीक्षक के पास रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-en-light.webp" width="100%" alt="dsh-guard-plan-qc: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर संरक्षण उपकरणों की कॉन्फ़िगरेशन तालिका जिसका मात्रा-कक्ष «several» लिखता है और संख्या के रूप में पढ़ा नहीं जाता; नीचे GP-002 का अंतर-कार्ड (पंक्ति 1 · Qty · warn) और skipped[] 5 की टिप्पणी — हर छोड़ी गई या बिना अंतर वाली प्रविष्टि का कारण लिखा है, निर्णय समीक्षक के पास रहता है">
 </picture>
 
 # dsh-guard-plan-qc
@@ -47,11 +47,11 @@ dsh plugin --profile <name> add dsh-guard-plan-qc
 - **आपको क्या मिलता है**: «कौन-सी पंक्ति, कौन-सा स्तंभ, क्या छूटा, कैसे सुधारें» की सूची; जो जाँच नहीं चल पाई वह `skipped` में कारण के साथ दर्ज होती है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-guard-plan-qc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-guard-plan-qc-flow-v5-light.svg" width="100%" alt="dsh-guard-plan-qc की संरचना: बाईं ओर अपेक्षा-पक्ष (हेडर घोषणाएँ तथा requiredFields, factors, requiredCategories); दाईं ओर वास्तविक पक्ष (rows[] में प्रति पंक्ति एक स्तंभ); बीच में छह नियम-पट्टिकाएँ उन पंक्तियों से जुड़ी हैं जिनकी वे तुलना करती हैं — GP-001 और GP-004 दोनों पक्षों को पार करते हैं, GP-002 और GP-005 एक पंक्ति के भीतर रहते हैं, GP-003 और GP-006 skipped में रुक जाते हैं क्योंकि उनकी सूचियाँ खाली आती हैं; निर्गम issues[] और skipped[] हैं, और निर्णय समीक्षक के पास रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-flow-v5-light.svg" width="100%" alt="dsh-guard-plan-qc की संरचना: बाईं ओर अपेक्षा-पक्ष (हेडर घोषणाएँ तथा requiredFields, factors, requiredCategories); दाईं ओर वास्तविक पक्ष (rows[] में प्रति पंक्ति एक स्तंभ); बीच में छह नियम-पट्टिकाएँ उन पंक्तियों से जुड़ी हैं जिनकी वे तुलना करती हैं — GP-001 और GP-004 दोनों पक्षों को पार करते हैं, GP-002 और GP-005 एक पंक्ति के भीतर रहते हैं, GP-003 और GP-006 skipped में रुक जाते हैं क्योंकि उनकी सूचियाँ खाली आती हैं; निर्गम issues[] और skipped[] हैं, और निर्णय समीक्षक के पास रहता है">
 </picture>
 
-![dsh-guard-plan-qc का असली टर्मिनल रन](docs/assets/dsh-guard-plan-qc-demo.gif)
+![dsh-guard-plan-qc का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-guard-plan-qc-hero-en-dark.webp">
-  <img src="docs/assets/dsh-guard-plan-qc-hero-en-light.webp" width="100%" alt="dsh-guard-plan-qc: the plugin name and its value lines on the left; on the right a PPE configuration table whose quantity cell reads «several» and parses to no number, then the GP-002 finding (row 1 · Qty · warn) and the skipped[] 5 note — every skipped or no-diff entry explained, the verdict stays with the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-en-light.webp" width="100%" alt="dsh-guard-plan-qc: the plugin name and its value lines on the left; on the right a PPE configuration table whose quantity cell reads «several» and parses to no number, then the GP-002 finding (row 1 · Qty · warn) and the skipped[] 5 note — every skipped or no-diff entry explained, the verdict stays with the reviewer">
 </picture>
 
 # dsh-guard-plan-qc
@@ -49,8 +49,8 @@ It does not judge whether a given product is the right protection against a give
 - **What you get back**: a list of "which row, which column, what is missing, how to fix it"; every check that could not run is listed in `skipped` with its reason.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-guard-plan-qc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-guard-plan-qc-flow-v5-light.svg" width="100%" alt="dsh-guard-plan-qc structure: the expectation side on the left (header declarations plus requiredFields, factors, requiredCategories), the actual side on the right (rows[] with one column per row); six rule plates in the gutter are wired to the lines they compare — GP-001 and GP-004 cross both sides, GP-002 and GP-005 stay inside a row, GP-003 and GP-006 stop in skipped because their lists ship empty; the outlets are issues[] and skipped[], and the verdict stays with the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-flow-v5-light.svg" width="100%" alt="dsh-guard-plan-qc structure: the expectation side on the left (header declarations plus requiredFields, factors, requiredCategories), the actual side on the right (rows[] with one column per row); six rule plates in the gutter are wired to the lines they compare — GP-001 and GP-004 cross both sides, GP-002 and GP-005 stay inside a row, GP-003 and GP-006 stop in skipped because their lists ship empty; the outlets are issues[] and skipped[], and the verdict stays with the reviewer">
 </picture>
 
 ## Three-step setup
@@ -133,7 +133,7 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 
 ### Examples
 
-![dsh-guard-plan-qc: real terminal run](docs/assets/dsh-guard-plan-qc-demo.gif)
+![dsh-guard-plan-qc: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
