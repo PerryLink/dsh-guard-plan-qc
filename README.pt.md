@@ -11,7 +11,7 @@
 
 Plugin verificador de dados para DeepSeek Harness: lê uma tabela de configuração de equipamentos de proteção laboral (o cabeçalho declara o número de pessoas e o período de configuração, e cada produto ocupa uma linha), aplica o pacote de 6 regras que traz (GP-001..GP-006) e apenas enumera as divergências que consegue apontar dentro do material — nunca um juízo de conformidade, nunca uma atribuição de responsabilidade.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
