@@ -7,7 +7,7 @@
 
 # dsh-guard-plan-qc
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Turn one labour-protection PPE configuration table into a row-by-row list of which row, which column, and what to fix â€” the verdict stays with the reviewer.**
 
@@ -133,9 +133,9 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market â†
 
 ### Examples
 
-![dsh-guard-plan-qc: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-demo.gif)
+![dsh-guard-plan-qc: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one. The first row of the table below is the detailed walkthrough, the remaining rows are short cases.
 
