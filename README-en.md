@@ -7,7 +7,7 @@
 
 # dsh-guard-plan-qc
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Turn one labour-protection PPE configuration table into a row-by-row list of which row, which column, and what to fix — the verdict stays with the reviewer.**
 
@@ -288,6 +288,15 @@ The tool works in both `native` and `ptc` modes; for batch work (a full site's s
 - **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-guard-plan-qc@0.1.0 --dsh-version <runtime> --accept-risk`
 - **`check` reports `manifest-peers` as failed.** The static checker compares against a hard-coded peer range that predates the 0.2 line. The runtime enforces peer compatibility at install time, so the declared range is the correct one; this is a known upstream issue in `dsh-plugin-dev`.
 - **The times look shifted.** All arithmetic is wall-clock arithmetic on the strings you supply; no time-zone conversion is performed.
+
+## What it does not do
+
+- **It does not issue findings of fact.** It lists only the differences it can point to inside the material, together with the basis it cites; it does not decide compliance, assign liability, or replace the reviewer. It does not judge whether a product is the right protection for a hazard, whether its protection level suffices, or whether the configuration is compliant or counts as special protective equipment. The conclusion stays with occupational health and safety professionals.
+- **It does not go online, call a model, or upload the material.** All checking happens locally (pure ESM, no network requests, no telemetry); the material never leaves your machine.
+- **It does not modify the source material.** The tool only reads the text you hand it; the original is never written, moved, or overwritten.
+- **Its rules cover only the clauses declared in the rule pack.** This pack implements 6 rules, GP-001–GP-006; anything the rules do not cover is not judged, a clean result is not proof of absence, and every check that could not run is listed in `skipped` with its reason. Per-person allowances and required categories ship empty; unconfigured rules go to `skipped` instead of applying generic numbers. Actual issue, stock, and product certification are out of scope.
+- **It accepts JSON/YAML input only.** It does not parse Excel, Word, PDF, or scanned pages, and does no OCR; convert Excel to JSON/YAML first. Input it cannot parse is reported as such, never guessed at.
+- **It does not promise to replace professional judgement.** An empty `issues` list is not a pass; read `issues` together with `skipped`, then apply the judgement of occupational health and safety professionals.
 
 ## Compatibility
 

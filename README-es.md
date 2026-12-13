@@ -7,6 +7,8 @@
 
 # dsh-guard-plan-qc
 
+Versión actual `0.2.19`.
+
 **Convierta una tabla de configuración de equipos de protección laboral en una lista de qué fila, qué columna y qué corregir — la conclusión queda en manos del revisor.**
 
 Plugin verificador de datos para DeepSeek Harness: lee una tabla de configuración de equipos de protección laboral (la cabecera declara el número de personas y el periodo de configuración, y cada producto ocupa una fila), aplica el paquete de 6 reglas que trae (GP-001..GP-006) y solo enumera las divergencias que puede señalar dentro del material — nunca un juicio de cumplimiento, nunca una atribución de responsabilidad.
@@ -286,6 +288,15 @@ La herramienta funciona en los modos `native` y `ptc`; para trabajo por lotes (p
 - **`dsh plugin add` rechaza el paquete por incompatibilidad.** El rango de peers cubre `0.1.x` y `0.2.x`; si su runtime queda fuera, conceda una exención explícita: `dsh plugin --profile <name> allow-version dsh-guard-plan-qc@0.1.0 --dsh-version <runtime> --accept-risk`
 - **`check` informa `manifest-peers` como fallo.** El comprobador estático compara con un rango de peers codificado que es anterior a la línea 0.2; el runtime aplica la compatibilidad de peers al instalar, así que el rango declarado es el correcto. Es un problema conocido de `dsh-plugin-dev`.
 - **Las horas parecen desplazadas.** Toda la aritmética es de hora de pared sobre las cadenas que usted entrega; no se hace conversión de zona horaria.
+
+## Lo que no hace
+
+- **No emite juicios de hecho.** Solo enumera las divergencias que puede señalar dentro del material y la base que cita; no dicta cumplimiento, no atribuye responsabilidad ni sustituye al revisor. No juzga si un producto es la protección correcta frente a un peligro, si su nivel de protección basta, ni si la configuración cumple la norma o constituye equipo de protección especial. La conclusión queda en manos de profesionales de salud y seguridad laboral.
+- **No se conecta a la red, no llama a ningún modelo ni sube el material.** Toda la comprobación ocurre en local (ESM puro, sin peticiones de red ni telemetría); el material no sale de su máquina.
+- **No modifica el material original.** La herramienta solo lee el texto que usted entrega; el original nunca se escribe, se mueve ni se sobrescribe.
+- **Sus reglas solo cubren las cláusulas declaradas en el paquete de reglas.** Este paquete implementa 6 reglas, GP-001–GP-006; lo que las reglas no cubren no se juzga, un resultado limpio no demuestra ausencia y cada comprobación que no pudo ejecutarse se lista en `skipped` con su motivo. Las bases por persona y las categorías exigidas vienen vacías; las reglas sin configurar pasan a `skipped` en lugar de aplicar cifras genéricas. La entrega real, el inventario y la certificación del producto quedan fuera de alcance.
+- **Solo acepta entradas JSON/YAML.** No analiza Excel, Word, PDF ni páginas escaneadas, y no hace OCR; convierta antes el Excel a JSON/YAML. Lo que no puede analizar lo informa como tal, nunca lo adivina.
+- **No promete sustituir el juicio profesional.** Una lista `issues` vacía no equivale a aprobado; lea `issues` junto con `skipped` y aplique el juicio de profesionales de salud y seguridad laboral.
 
 ## Compatibilidad
 
