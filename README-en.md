@@ -284,7 +284,7 @@ The tool works in both `native` and `ptc` modes; for batch work (a full site's s
 - **`GP-006` fires on a product that is in the table.** The comparison is a literal substring test against the product name and the specification, so a different spelling of the same product does not match. List the spellings you use, or normalise the table.
 - **`GP-004` reports nothing about dates.** No plan period was declared, or the table carries no issue date; either way the rule says so in `skipped`.
 - **The plugin installs but the tool never appears.** Check that `main` resolves to `lib/index.mjs` and that `pnpm run build` produced it; a wrong `main` makes the loader skip the entry silently.
-- **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-guard-plan-qc@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-guard-plan-qc@<version> --dsh-version <runtime> --accept-risk`
 - **`check` reports `manifest-peers` as failed.** The static checker compares against a hard-coded peer range that predates the 0.2 line. The runtime enforces peer compatibility at install time, so the declared range is the correct one; this is a known upstream issue in `dsh-plugin-dev`.
 - **The times look shifted.** All arithmetic is wall-clock arithmetic on the strings you supply; no time-zone conversion is performed.
 

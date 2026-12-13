@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: the `allow-version` troubleshooting example hard-coded `dsh-guard-plan-qc@0.1.0`, a version that no longer exists on npm; it now uses the `@<version>` placeholder so it cannot drift from the package version. No code change.
+
 ## [0.2.20] - 2026-12-13
 
 ### Changed

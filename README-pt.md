@@ -284,7 +284,7 @@ A ferramenta funciona nos modos `native` e `ptc`; para trabalho em lote (por exe
 - **`GP-006` dispara num produto que está na tabela.** A comparação é um teste literal de contenção sobre o nome e a especificação, por isso outra grafia do mesmo produto não coincide. Inclua as grafias que usa ou unifique a tabela.
 - **`GP-004` não reporta nada sobre datas.** Não foi declarado nenhum período de configuração, ou a tabela não traz data de entrega; em ambos os casos a regra diz isso em `skipped`.
 - **O plugin instala mas a ferramenta não aparece.** Confirme que `main` resolve para `lib/index.mjs` e que `pnpm run build` o gerou; um `main` errado faz o carregador saltar a entrada em silêncio.
-- **`dsh plugin add` recusa o pacote por incompatibilidade.** A faixa de peers cobre `0.1.x` e `0.2.x`; se o seu runtime ficar fora dela, conceda uma isenção explícita: `dsh plugin --profile <name> allow-version dsh-guard-plan-qc@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` recusa o pacote por incompatibilidade.** A faixa de peers cobre `0.1.x` e `0.2.x`; se o seu runtime ficar fora dela, conceda uma isenção explícita: `dsh plugin --profile <name> allow-version dsh-guard-plan-qc@<version> --dsh-version <runtime> --accept-risk`
 - **`check` reporta `manifest-peers` como falha.** O verificador estático compara com uma faixa de peers codificada anterior à linha 0.2; o runtime aplica a compatibilidade de peers na instalação, por isso a faixa declarada é a correta. É um problema conhecido do `dsh-plugin-dev`.
 - **As horas parecem deslocadas.** Toda a aritmética é de hora de parede sobre as cadeias que você entrega; não há conversão de fuso horário.
 

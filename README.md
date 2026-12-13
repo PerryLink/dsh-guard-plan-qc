@@ -284,7 +284,7 @@ rows:
 - **`GP-006` 报出表里明明有的用品。** 比对是对品名与规格型号做字面子串测试，所以 `安全帽` 匹配不上 `安全头盔`。把你用到的写法一并列入清单，或统一台账用词。
 - **`GP-004` 对日期一字不提。** 材料没有声明配置期间，或表里没有发放日期；两种情况规则都会在 `skipped` 里说明。
 - **插件装上了但工具不出现。** 确认 `main` 指向 `lib/index.mjs` 且 `pnpm run build` 已产出该文件；`main` 写错会让加载器静默跳过该条目。
-- **`dsh plugin add` 以不兼容为由拒绝安装。** peer 范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-guard-plan-qc@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` 以不兼容为由拒绝安装。** peer 范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-guard-plan-qc@<version> --dsh-version <runtime> --accept-risk`
 - **`check` 把 `manifest-peers` 报为失败。** 静态检查器比对的是一份早于 0.2 世代的硬编码 peer 范围；安装期的 peer 校验以运行时为准，声明的范围才是正确的。这是 `dsh-plugin-dev` 的已知上游问题。
 - **时间看起来偏移。** 全部计算都是对输入字符串做墙上时钟运算，不做时区换算。
 
