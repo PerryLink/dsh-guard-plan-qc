@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-en-light.webp" width="100%" alt="dsh-guard-plan-qc: el nombre y las frases de valor a la izquierda; a la derecha, una tabla de configuración de equipos de protección cuya celda de cantidad dice «several» y no se analiza como número; debajo, la tarjeta de hallazgo GP-002 (fila 1 · Qty · warn) y la nota skipped[] 5: cada entrada omitida o sin diferencias queda explicada y la conclusión queda en manos del revisor">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de la herramienta dsh-guard-plan-qc: la llamada guard_plan_qc expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de salida">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>guard_plan_qc</code> — la ruta de la hoja de configuración de EPP como entrada y el informe Markdown real de la herramienta como salida. La sesión es un fixture construido a partir de la salida real y cargado por el host, no un mockup.</sub>
 
 # dsh-guard-plan-qc
 
-Versión actual `0.2.19`.
+Versión actual `0.2.20`.
 
 **Convierta una tabla de configuración de equipos de protección laboral en una lista de qué fila, qué columna y qué corregir — la conclusión queda en manos del revisor.**
 
@@ -339,7 +338,7 @@ node samples/quickstart/run.mjs
 # => skipped: 5
 ```
 
-La entrada del ejemplo está en `samples/quickstart/input/`, la salida esperada en `samples/quickstart/expected/result.json` y la captura en `docs/assets/quickstart.png`. Las imágenes del README las genera por programa [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) —Pillow para el banner hero, SVG escrito a mano para el diagrama de estructura— y se pueden volver a ejecutar sin riesgo; el diagrama de flujo antiguo de una sola variante y las imágenes de demostración se quedan en `docs/assets/` para enlaces externos, mientras los README solo citan el nuevo hero y el diagrama de estructura flow-v5, cada uno en claro y oscuro.
+La entrada del ejemplo está en `samples/quickstart/input/`, la salida esperada en `samples/quickstart/expected/result.json` y la captura en `docs/assets/quickstart.png`. El diagrama de estructura y los banners hero programáticos se siguen generando con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow dibuja el banner hero localizado, un SVG escrito a mano dibuja el diagrama de estructura; se pueden reejecutar sin riesgo: `python scripts/gen-readme-assets.py`); el **hero del README es ahora una captura real**, `docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png`, tomada con Playwright después de que la interfaz web de DSH dsh-v0.3.0-rc.1 renderizara una sesión fixture con la salida real de la herramienta creada por la tubería de `00-live/fleet-2026-12-13/assets/toolview-capture/` en un `DSH_HOME` aislado (2026-12-13). Los banners hero generados antiguos, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Temas: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `guard`, `plan`
 

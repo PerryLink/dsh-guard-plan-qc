@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-hero-en-light.webp" width="100%" alt="dsh-guard-plan-qc: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर संरक्षण उपकरणों की कॉन्फ़िगरेशन तालिका जिसका मात्रा-कक्ष «several» लिखता है और संख्या के रूप में पढ़ा नहीं जाता; नीचे GP-002 का अंतर-कार्ड (पंक्ति 1 · Qty · warn) और skipped[] 5 की टिप्पणी — हर छोड़ी गई या बिना अंतर वाली प्रविष्टि का कारण लिखा है, निर्णय समीक्षक के पास रहता है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png" width="100%" alt="dsh-guard-plan-qc का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में guard_plan_qc कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आउटपुट जाँच रिपोर्ट के साथ">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>guard_plan_qc</code> टूल-परिणाम का Web UI रेंडर — इनपुट में PPE कॉन्फ़िगरेशन तालिका का पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-guard-plan-qc
 
-वर्तमान संस्करण `0.2.19`।
+वर्तमान संस्करण `0.2.20`।
 
 **एक श्रम सुरक्षा उपकरण विन्यास तालिका को «कौन-सी पंक्ति, कौन-सा स्तंभ, क्या सुधारें» की सूची में बदलें — अंतिम निर्णय समीक्षक के पास रहता है।**
 
@@ -339,7 +338,7 @@ node samples/quickstart/run.mjs
 # => skipped: 5
 ```
 
-नमूना इनपुट `samples/quickstart/input/` में, अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में, और स्क्रीनशॉट `docs/assets/quickstart.png` में है। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से कार्यक्रमपूर्वक बनती हैं — hero बैनर के लिए Pillow, संरचना चित्र के लिए हाथ से लिखा SVG — और दोबारा चलाई जा सकती हैं; पुराना एकल-संस्करण प्रवाह आरेख और डेमो छवियाँ बाहरी लिंक के लिए `docs/assets/` में रहती हैं, जबकि README केवल नया hero और flow-v5 संरचना चित्र उद्धृत करते हैं, दोनों हल्के और गहरे रूप में।
+नमूना इनपुट `samples/quickstart/input/` में, अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में, और स्क्रीनशॉट `docs/assets/quickstart.png` में है। संरचना-आरेख और प्रोग्रामेटिक hero बैनर अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Pillow स्थानीयकृत hero बनाता है, हाथ से लिखा SVG संरचना-आरेख बनाता है; सुरक्षित रूप से दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`); **README का hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png`, जिसे DSH dsh-v0.3.0-rc.1 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया (2026-12-13)। पुराने प्रोग्रामेटिक hero बैनर, पुराना फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 विषय: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `guard`, `plan`
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-guard-plan-qc",
-  "version": "0.2.19",
+  "version": "0.2.20",
   "description": "劳动保护与安全防护用品配置表核对（按公开的配备标准核对品名规格与配置数量，仅提示差异，不作出定性结论）",
   "type": "module",
   "main": "lib/index.mjs",
@@ -27,6 +27,7 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "docs/assets/quickstart.png",
+    "docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png",
     "samples",
     "TROUBLESHOOTING.md"
   ],

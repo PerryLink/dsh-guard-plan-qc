@@ -16,5 +16,49 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T12:25:10.657Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-guard-plan-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-h/toolview-guard-plan-20261213/session.v4.jsonl",
+      "tool": "guard_plan_qc",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-h/spec-dsh-guard-plan-qc.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-h/scripts/capture-real-h.mjs <token-url-file> fixtures-h/plan-dsh-guard-plan-qc.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"guard_plan_qc\"]",
+        "card_state_ok": "[data-tool=\"guard_plan_qc\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"guard_plan_qc\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares exactly 1 real tool call; the capture targets its single [data-tool=\"guard_plan_qc\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"guard_plan_qc\" and the absolute sample path",
+        "output section is the tool's real render() text, starting with \"# dsh-guard-plan-qc 检查结果\"",
+        "card innerText contains \"- 检查对象：/mnt/d/Projects/dsh/plugins/dsh-guard-plan-qc/samples/quickstart/input/GP-001-unsafe.json\"",
+        "card innerText contains \"# dsh-guard-plan-qc 检查结果\"",
+        "card innerText contains \"统计：错误 0 · 提示 0 · 参考 1\"",
+        "card innerText contains \"`GP-001` [第1行] 第 1 行缺少 规格型号\"",
+        "card innerText contains \"`GP-003`：规则库未配置 factors\"",
+        "card innerText contains \"`GP-005`：材料没有可识别的有效截止日期列，本条不适用\"",
+        "zero page errors; viewport 1440x900; PNG 109,149 B <= 400 KB"
+      ],
+      "image_sha256": "639b77aadc78abca320d27b92678423519eef5e714d3cda198cd97a198c2cf12",
+      "image_bytes": 109149,
+      "alt": "dsh-guard-plan-qc real tool-result card: the guard_plan_qc call expanded in the DeepSeek Harness Web UI, showing its input arguments and output report",
+      "caption": "Real screenshot: the DSH dsh-v0.3.0-rc.1 Web UI rendering the guard_plan_qc tool result from a fixture session built with the tool's real output (1 info, 5 checks skipped). Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png"
 }
