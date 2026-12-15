@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de la herramienta dsh-guard-plan-qc: la llamada guard_plan_qc expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de salida">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-tool-card-2026-12-14.png" width="100%" alt="Tarjeta real del resultado de la herramienta dsh-guard-plan-qc: la llamada guard_plan_qc expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de salida">
 
-<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>guard_plan_qc</code> — la ruta de la hoja de configuración de EPP como entrada y el informe Markdown real de la herramienta como salida. La sesión es un fixture construido a partir de la salida real y cargado por el host, no un mockup.</sub>
+<sub>Captura real (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): representación de la interfaz web del resultado de <code>guard_plan_qc</code> — la ruta de la hoja de configuración de EPP como entrada y el informe Markdown real de la herramienta como salida. La sesión es un fixture construido a partir de la salida real y cargado por el host, no un mockup.</sub>
 
 # dsh-guard-plan-qc
 
@@ -12,7 +12,7 @@ Versión actual `0.2.20`.
 
 Plugin verificador de datos para DeepSeek Harness: lee una tabla de configuración de equipos de protección laboral (la cabecera declara el número de personas y el periodo de configuración, y cada producto ocupa una fila), aplica el paquete de 6 reglas que trae (GP-001..GP-006) y solo enumera las divergencias que puede señalar dentro del material — nunca un juicio de cumplimiento, nunca una atribución de responsabilidad.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -88,7 +88,7 @@ No juzga si un equipo concreto es la protección correcta frente a un peligro co
    Después entréguele una tabla. La salida esperada del ejemplo incluido (`samples/quickstart/expected/result.json`, entrada `samples/quickstart/input/GP-001-unsafe.json`):
 
    ```json
-   {"tool":"guard_plan_qc","issueCount":1,"summary":{"error":0,"warn":0,"info":1},"skippedCount":5}
+   {"tool":"guard_plan_qc","issueCount":1,"summary":{"error":0,"warn":0,"info":1},"skippedCount":3}
    ```
 
    Puede repetirlo en este repositorio (antes hay que construir `lib/` con `pnpm run build`):
@@ -171,6 +171,8 @@ Salida:
 | El periodo de configuración es 2026-03-01 a 2026-03-31 y una 发放日期 dice 2026-02-20. ¿Se informa? | Sí. `GP-004` informa de que esa fila es anterior a `periodFrom`. El periodo procede de `periodFrom` / `periodTo` en el nivel superior del material; si faltan los dos, la regla se declara en `skipped` en lugar de suponer un periodo, y una fecha que no puede analizar se informa aparte en vez de omitirse en silencio. |
 | La 有效截止日期 es el mismo día que la 发放日期. ¿Pasa? | No. `GP-005` exige que la fecha de caducidad sea posterior a la fecha de entrega e informa de la fila cuando no lo es, y solo se ejecuta si la fila trae ambas fechas. Si ese periodo de validez es lo bastante largo —depende del producto y del puesto de trabajo— no se juzga. |
 | La tabla pone 安全帽 y mi lista de categorías requeridas pone 安全头盔. ¿Se informará como no cubierta? | Sí. `GP-006` compara por contención literal contra 品名 y 规格型号, así que otra forma de nombrar el mismo producto se informa como no cubierta; incluya también las variantes habituales o unifique la terminología de la tabla. `requiredCategories` viene vacío de fábrica, así que tal como se entrega la regla se declara en `skipped`. Solo comprueba si la categoría aparece, no si el producto es apto para la obra. |
+
+- **Los informes incluyen avisos de lectura** — la salida de la herramienta también trae un campo `warnings` (en la vista y en `reportJson`) con avisos no fatales al leer el material (columnas desconocidas, fechas y horas ilegibles, campos ausentes, etc.); es un arreglo vacío si no hay ninguno.
 
 ## Normas que sigue
 
@@ -301,7 +303,7 @@ La herramienta funciona en los modos `native` y `ptc`; para trabajo por lotes (p
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.3.0` y el host lo aplica desde 0.2.1 |
+| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` y el host lo aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamada al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para un directorio completo use `ptc` |
@@ -335,10 +337,10 @@ El plugin es **solo datos**: `src/config.ts` declara todos los parámetros, el k
 ```sh
 node samples/quickstart/run.mjs
 # => guard_plan_qc: 1 issue(s) — error 0, warn 0, info 1
-# => skipped: 5
+# => skipped: 3
 ```
 
-La entrada del ejemplo está en `samples/quickstart/input/`, la salida esperada en `samples/quickstart/expected/result.json` y la captura en `docs/assets/quickstart.png`. El diagrama de estructura y los banners hero programáticos se siguen generando con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow dibuja el banner hero localizado, un SVG escrito a mano dibuja el diagrama de estructura; se pueden reejecutar sin riesgo: `python scripts/gen-readme-assets.py`); el **hero del README es ahora una captura real**, `docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png`, tomada con Playwright después de que la interfaz web de DSH dsh-v0.3.0-rc.1 renderizara una sesión fixture con la salida real de la herramienta creada por la tubería de `00-live/fleet-2026-12-13/assets/toolview-capture/` en un `DSH_HOME` aislado (2026-12-13). Los banners hero generados antiguos, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
+La entrada del ejemplo está en `samples/quickstart/input/`, la salida esperada en `samples/quickstart/expected/result.json` y la captura en `docs/assets/quickstart.png`. El diagrama de estructura y los banners hero programáticos se siguen generando con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow dibuja el banner hero localizado, un SVG escrito a mano dibuja el diagrama de estructura; se pueden reejecutar sin riesgo: `python scripts/gen-readme-assets.py`); el **hero del README es ahora una captura real**, `docs/assets/dsh-guard-plan-qc-tool-card-2026-12-14.png`, tomada con Playwright después de que la interfaz web de DSH dsh-v0.3.0-rc.2 renderizara una sesión fixture con la salida real de la herramienta creada por la tubería de `00-live/fleet-2026-12-13/assets/toolview-capture/` en un `DSH_HOME` aislado (2026-12-14). Los banners hero generados antiguos, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Temas: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `guard`, `plan`
 

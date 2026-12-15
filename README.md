@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png" width="100%" alt="dsh-guard-plan-qc 真实工具结果卡片：DeepSeek Harness Web UI 中 guard_plan_qc 工具调用展开后的输入参数与输出核对报告">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-tool-card-2026-12-14.png" width="100%" alt="dsh-guard-plan-qc 真实工具结果卡片：DeepSeek Harness Web UI 中 guard_plan_qc 工具调用展开后的输入参数与输出核对报告">
 
-<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>guard_plan_qc</code> 工具结果的真实渲染——输入为劳保用品配置表文件路径，输出为工具真实返回的 Markdown 核对报告。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
+<sub>真实截图（2026-12-14，DSH <code>dsh-v0.3.0-rc.2</code>）：Web UI 对 <code>guard_plan_qc</code> 工具结果的真实渲染——输入为劳保用品配置表文件路径，输出为工具真实返回的 Markdown 核对报告。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-guard-plan-qc
 
@@ -12,7 +12,7 @@
 
 面向 DeepSeek Harness 的数据型核查插件：读取一份劳保用品配置表（表头声明配置人数与配置期间，每种用品一行），按随包的 6 条规则（GP-001..GP-006）逐条核对，只列材料内部能指认的差异，不判合规、不认定责任。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.2`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -88,7 +88,7 @@ dsh plugin --profile <name> add dsh-guard-plan-qc
    然后把一份配置表交给它。仓内自带样例的期望输出（`samples/quickstart/expected/result.json`，输入为 `samples/quickstart/input/GP-001-unsafe.json`）：
 
    ```json
-   {"tool":"guard_plan_qc","issueCount":1,"summary":{"error":0,"warn":0,"info":1},"skippedCount":5}
+   {"tool":"guard_plan_qc","issueCount":1,"summary":{"error":0,"warn":0,"info":1},"skippedCount":3}
    ```
 
    在本仓库内可复跑（需先 `pnpm run build` 产出 `lib/`）：
@@ -171,6 +171,8 @@ dsh plugin --profile <name> add dsh-guard-plan-qc
 | 配置期间是 2026-03-01 至 2026-03-31，某行发放日期写 2026-02-20，会报吗？ | 会。`GP-004` 报出该行发放日期早于 `periodFrom`。配置期间取自材料顶层的 `periodFrom` / `periodTo`；两者都缺时本条进 `skipped`，不会假定任何期间；解析不了的日期单独报出，不会静默跳过。 |
 | 有效截止日期与发放日期填了同一天，算通过吗？ | 不算。`GP-005` 要求有效截止日期晚于发放日期，不满足即报出该行；只有该行同时写了这两个日期时才执行。这段有效期够不够长——取决于用品类别与作业环境——本条不判断。 |
 | 表里写的是「安全帽」，本机构要求清单里写的是「安全头盔」，会报未覆盖吗？ | 会。`GP-006` 按品名与规格型号做字面包含比对，同一用品换个写法就会被报成未覆盖；请把常见写法一并列入清单，或统一台账用词。`requiredCategories` 出厂为空，未配置时本条进 `skipped`。它只核对类别是否出现，不判断该用品是否适用于本工程。 |
+
+- **报告附带解析提示** —— 工具输出还包含 `warnings` 字段（ReportView 与 `reportJson` 均带），汇集材料读取阶段的非致命提示（未知列名、无法解析的时间戳、缺字段等）；没有提示时是空数组。
 
 ## 依据的标准
 
@@ -301,7 +303,7 @@ rows:
 
 | 项目 | 状态 |
 |---|---|
-| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。已声明 `engines.dsh`：0.2.1 起由宿主单独裁决，范围为 `>=0.2.1-0 <0.3.0` |
+| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。已声明 `engines.dsh`：0.2.1 起由宿主单独裁决，范围为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 工具模式 | `native` / `ptc` 均可；批量校验整个目录时建议 `ptc`，schema 成本只付一次 |
@@ -335,10 +337,10 @@ pnpm pack                                           # 发布 tarball
 ```sh
 node samples/quickstart/run.mjs
 # => guard_plan_qc: 1 issue(s) — error 0, warn 0, info 1
-# => skipped: 5
+# => skipped: 3
 ```
 
-样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，截图见 `docs/assets/quickstart.png`。结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（可重复执行：`python scripts/gen-readme-assets.py`）；**README 的 hero 已换成真实截图** `docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH dsh-v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。程序生成的旧 hero 横幅、旧流程图与演示图保留在 `docs/assets/` 供外链使用。
+样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，截图见 `docs/assets/quickstart.png`。结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（可重复执行：`python scripts/gen-readme-assets.py`）；**README 的 hero 已换成真实截图** `docs/assets/dsh-guard-plan-qc-tool-card-2026-12-14.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH dsh-v0.3.0-rc.2 Web UI 渲染并 Playwright 截图（2026-12-14）。程序生成的旧 hero 横幅、旧流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `guard`, `plan`
 

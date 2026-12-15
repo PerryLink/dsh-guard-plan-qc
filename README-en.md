@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png" width="100%" alt="dsh-guard-plan-qc real tool-result-card: the guard_plan_qc call expanded in the DeepSeek Harness Web UI, showing its input arguments and output report">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-guard-plan-qc/main/docs/assets/dsh-guard-plan-qc-tool-card-2026-12-14.png" width="100%" alt="dsh-guard-plan-qc real tool-result-card: the guard_plan_qc call expanded in the DeepSeek Harness Web UI, showing its input arguments and output report">
 
-<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>guard_plan_qc</code> tool result — the PPE configuration worksheet path as input and the tool's genuine Markdown report as output. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
+<sub>Real screenshot (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): the Web UI rendering of the <code>guard_plan_qc</code> tool result — the PPE configuration worksheet path as input and the tool's genuine Markdown report as output. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-guard-plan-qc
 
@@ -12,7 +12,7 @@ Current version `0.2.20`.
 
 A data-only checker plugin for DeepSeek Harness: it reads one PPE configuration table (the header states the headcount and the plan period, then one row per product), applies the 6-rule pack it ships (GP-001..GP-006), and lists only the differences it can point to inside the material — never a compliance verdict, never a liability finding.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -84,7 +84,7 @@ It does not judge whether a given product is the right protection against a give
    Then hand it a table. The bundled sample's expected output (`samples/quickstart/expected/result.json`, input `samples/quickstart/input/GP-001-unsafe.json`):
 
    ```json
-   {"tool":"guard_plan_qc","issueCount":1,"summary":{"error":0,"warn":0,"info":1},"skippedCount":5}
+   {"tool":"guard_plan_qc","issueCount":1,"summary":{"error":0,"warn":0,"info":1},"skippedCount":3}
    ```
 
    Re-run it in this repository (build `lib/` first with `pnpm run build`):
@@ -171,6 +171,8 @@ Output:
 | The plan period is 2026-03-01 to 2026-03-31 and an issue date reads 2026-02-20. Is it reported? | Yes. `GP-004` reports that row as earlier than `periodFrom`. The period comes from the material's top-level `periodFrom` / `periodTo`; when both are missing the rule reports itself in `skipped` rather than assuming a period, and a date it cannot parse is reported separately instead of being skipped silently. |
 | The expiry date is the same day as the issue date. Does it pass? | No. `GP-005` requires the expiry date to be later than the issue date and reports the row when it is not, and it runs only when the row states both dates. Whether that validity period is long enough — it depends on the product and the job — is not judged. |
 | The table lists one product name but my required list spells the same product differently. Will it be reported as uncovered? | Yes. `GP-006` compares by literal containment against the product name and the specification, so a different wording for the same product is reported as uncovered; list the common spellings as well, or unify the table's wording. `requiredCategories` ships empty, so as delivered the rule reports itself in `skipped`. It checks only whether the category appears, not whether the product suits the project. |
+
+- **Reports include parser warnings** — the tool output also carries a `warnings` field (in both the ReportView and `reportJson`) collecting non-fatal notes from reading the material (unknown columns, unparseable timestamps, missing fields, and so on); it is an empty array when there are none.
 
 ## Standards it follows
 
@@ -301,7 +303,7 @@ The tool works in both `native` and `ptc` modes; for batch work (a full site's s
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a whole directory use `ptc` |
@@ -335,10 +337,10 @@ The plugin is **data-only**: `src/config.ts` declares every tunable, the shared 
 ```sh
 node samples/quickstart/run.mjs
 # => guard_plan_qc: 1 issue(s) — error 0, warn 0, info 1
-# => skipped: 5
+# => skipped: 3
 ```
 
-The sample input lives in `samples/quickstart/input/`, the expected output in `samples/quickstart/expected/result.json`, and a screenshot in `docs/assets/quickstart.png`. The structure diagram and the programmatic hero banners are still generated by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow draws the localized hero, hand-written SVG draws the structure diagram; safe to re-run: `python scripts/gen-readme-assets.py`); the **README hero is now a real screenshot**, `docs/assets/dsh-guard-plan-qc-tool-card-2026-12-13.png`, captured with Playwright after the DSH dsh-v0.3.0-rc.1 Web UI rendered a fixture session with the tool's real output built by the `00-live/fleet-2026-12-13/assets/toolview-capture/` pipeline inside an isolated `DSH_HOME` (2026-12-13). The generated older hero banners, flow diagram and demo images stay in `docs/assets/` for external deep links.
+The sample input lives in `samples/quickstart/input/`, the expected output in `samples/quickstart/expected/result.json`, and a screenshot in `docs/assets/quickstart.png`. The structure diagram and the programmatic hero banners are still generated by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow draws the localized hero, hand-written SVG draws the structure diagram; safe to re-run: `python scripts/gen-readme-assets.py`); the **README hero is now a real screenshot**, `docs/assets/dsh-guard-plan-qc-tool-card-2026-12-14.png`, captured with Playwright after the DSH dsh-v0.3.0-rc.2 Web UI rendered a fixture session with the tool's real output built by the `00-live/fleet-2026-12-13/assets/toolview-capture/` pipeline inside an isolated `DSH_HOME` (2026-12-14). The generated older hero banners, flow diagram and demo images stay in `docs/assets/` for external deep links.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `guard`, `plan`
 

@@ -19,6 +19,7 @@ import { issueId, makeReport } from './shared/report.ts'
 import { parseWallClock } from './shared/datetime.ts'
 import type { Issue, Locator, Report, Skipped } from './shared/report.ts'
 import type { Ruleset } from './shared/rules.ts'
+import { COLUMNS } from './model.ts'
 import type { EquipmentRow, GuardInput } from './model.ts'
 
 /** Options that come from the plugin configuration rather than the rule pack. */
@@ -68,6 +69,16 @@ function makeAdd(context: Omit<RuleContext, 'add' | 'skip'>): RuleContext['add']
   }
 }
 
+/** Resolve a configured field name or column alias to the canonical field key. */
+function canonicalField(field: string): string {
+  const wanted = field.trim().toLowerCase()
+  for (const [key, aliases] of Object.entries(COLUMNS)) {
+    if (key.toLowerCase() === wanted) return key
+    if (aliases.some((alias) => alias.trim().toLowerCase() === wanted)) return key
+  }
+  return field
+}
+
 /** GP-001 — each row names the product and its specification and quantity. */
 function checkRowCompleteness(context: RuleContext): void {
   const ruleId = 'GP-001'
@@ -75,7 +86,9 @@ function checkRowCompleteness(context: RuleContext): void {
   const required = paramStrings(rule, 'requiredFields', ['品名', '规格型号', '配置数量'])
   for (const row of context.input.rows) {
     const missing = required.filter((field) => {
-      const value = row.fields[field]
+      const key = canonicalField(field)
+      const canonical = (row as unknown as Record<string, unknown>)[key]
+      const value = typeof canonical === 'string' ? canonical : (row.fields[key] ?? row.fields[field])
       return value === undefined || value.trim() === ''
     })
     if (missing.length === 0) continue
@@ -267,13 +280,13 @@ function checkCategoryCoverage(context: RuleContext): void {
   )
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkRowCompleteness,
-  checkQuantity,
-  checkQuantityAgainstHeadcount,
-  checkIssueWithinPeriod,
-  checkExpiry,
-  checkCategoryCoverage,
+const CHECKERS: readonly { rules: readonly string[]; run: (context: RuleContext) => void }[] = [
+  { rules: ['GP-001'], run: checkRowCompleteness },
+  { rules: ['GP-002'], run: checkQuantity },
+  { rules: ['GP-003'], run: checkQuantityAgainstHeadcount },
+  { rules: ['GP-004'], run: checkIssueWithinPeriod },
+  { rules: ['GP-005'], run: checkExpiry },
+  { rules: ['GP-006'], run: checkCategoryCoverage },
 ]
 
 /**
@@ -303,7 +316,19 @@ export function runCheck(input: GuardInput, ruleset: Ruleset, options: CheckOpti
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  const active = (ruleId: string): boolean => !disabled.has(ruleId) && (only.size === 0 || only.has(ruleId))
+  const rawAdd = context.add
+  context.add = (ruleId, locator, found, expected, fix) => {
+    if (active(ruleId)) rawAdd(ruleId, locator, found, expected, fix)
+  }
+  const rawSkip = context.skip
+  context.skip = (ruleId, reason) => {
+    if (active(ruleId)) rawSkip(ruleId, reason)
+  }
+  for (const checker of CHECKERS) {
+    if (!checker.rules.some(active)) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -313,11 +338,6 @@ export function runCheck(input: GuardInput, ruleset: Ruleset, options: CheckOpti
     if (disabled.has(ruleId) || (options.onlyRules.length > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
-  }
-  for (const rule of ruleset.rules) {
-    if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
-    if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))
@@ -336,5 +356,6 @@ export function runCheck(input: GuardInput, ruleset: Ruleset, options: CheckOpti
     checkedAt: options.checkedAt,
     issues: context.issues,
     skipped,
+    warnings: input.warnings,
   })
 }
