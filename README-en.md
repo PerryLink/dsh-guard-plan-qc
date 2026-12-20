@@ -6,7 +6,7 @@
 
 # dsh-guard-plan-qc
 
-Current version `0.2.22`.
+Current version `0.2.23`.
 
 **Turn one labour-protection PPE configuration table into a row-by-row list of which row, which column, and what to fix — the verdict stays with the reviewer.**
 
