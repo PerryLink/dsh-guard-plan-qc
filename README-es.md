@@ -6,7 +6,7 @@
 
 # dsh-guard-plan-qc
 
-Versión actual `0.2.23`.
+Versión actual `0.2.24`.
 
 **Convierta una tabla de configuración de equipos de protección laboral en una lista de qué fila, qué columna y qué corregir — la conclusión queda en manos del revisor.**
 
