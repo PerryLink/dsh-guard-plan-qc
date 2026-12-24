@@ -5,7 +5,7 @@
 [中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [हिन्दी](README-hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Plugin local offline somente leitura
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Plugin local offline somente leitura
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -82,7 +82,7 @@ As opções principais incluem `rulesFile`, `disabledRules`, `onlyRules`, `skipN
 
 ## Compatibilidade
 
-- **Host e runtime**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`, Node.js `>=24.9.0 <25` e `pnpm@11.7.0`.
+- **Host e runtime**: DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25` e `pnpm@11.7.0`.
 - **Histórico**: Consulte [CHANGELOG.md](CHANGELOG.md).
 
 ## Extensões e uso avançado

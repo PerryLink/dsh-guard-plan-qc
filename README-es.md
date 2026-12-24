@@ -5,7 +5,7 @@
 [中文](README.md) · [English](README-en.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Complemento local sin conexión de solo lectura
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Complemento local sin conexión de solo lectura
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -82,7 +82,7 @@ Las opciones principales incluyen `rulesFile`, `disabledRules`, `onlyRules`, `sk
 
 ## Compatibilidad
 
-- **Host y entorno de ejecución**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`, Node.js `>=24.9.0 <25` y `pnpm@11.7.0`.
+- **Host y entorno de ejecución**: DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25` y `pnpm@11.7.0`.
 - **Historial**: Consulta [CHANGELOG.md](CHANGELOG.md).
 
 ## Extensiones y uso avanzado
