@@ -26,6 +26,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline re
 dsh plugin --profile <name> add dsh-guard-plan-qc
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/GP-001-unsafe.json`)*
+
+
 2. Enable it in your profile patch (works out of the box with `rules/guard-plan-qc.yaml`):
 
 ```yaml
@@ -37,11 +44,16 @@ dsh plugin --profile <name> add dsh-guard-plan-qc
 3. Verify registration and run the bundled sample (run `pnpm run build` first to emit `lib/`):
 
 ```sh
+# macOS / Linux
 dsh --profile <name> --dump-config | grep 'dsh-guard-plan-qc'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'dsh-guard-plan-qc'
 node samples/quickstart/run.mjs --json
 ```
 
 Expected output summary: `{"tool":"guard_plan_qc","issueCount":1,"summary":{"error":0,"warn":0,"info":1},"skippedCount":3}` (matching `samples/quickstart/expected/result.json`). Uninstall via `dsh plugin --profile <name> remove dsh-guard-plan-qc`.
+
+**First-run chat prompt:** *"Run `guard_plan_qc` on my PPE allocation schedule to check required fields, issue/expiry date logic, and mandatory PPE categories."*
 
 ## Core Capabilities
 

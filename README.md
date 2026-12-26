@@ -26,6 +26,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线�
 dsh plugin --profile <name> add dsh-guard-plan-qc
 ```
 
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(自带样例路径：`samples/quickstart/input/GP-001-unsafe.json`，零准备直接可测)*
+
+
 2. 在 profile patch 中启用插件（默认即可运行，自动使用随包 `rules/guard-plan-qc.yaml`）：
 
 ```yaml
@@ -37,11 +44,16 @@ dsh plugin --profile <name> add dsh-guard-plan-qc
 3. 验证插件已加载，并用仓库自带样例运行一次（需先执行 `pnpm run build` 生成 `lib/`）：
 
 ```sh
+# macOS / Linux
 dsh --profile <name> --dump-config | grep 'dsh-guard-plan-qc'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'dsh-guard-plan-qc'
 node samples/quickstart/run.mjs --json
 ```
 
 期望输出摘要：`{"tool":"guard_plan_qc","issueCount":1,"summary":{"error":0,"warn":0,"info":1},"skippedCount":3}`（对应 `samples/quickstart/expected/result.json`）。卸载请执行 `dsh plugin --profile <name> remove dsh-guard-plan-qc`。
+
+**首跑对话示例**：*「用 `guard_plan_qc` 核验我的劳保防护配置表，检查必填栏位、发放与有效截止日期逻辑及必配类别覆盖情况。」*
 
 ## 核心能力
 

@@ -9,6 +9,7 @@ import { runCheck } from './check.ts'
 import { MaterialError, parseMaterial } from './parse.ts'
 import { buildView } from './view.ts'
 import { loadRulesetFile } from './shared/memo.ts'
+import { registerPluginSkill } from './skill.ts'
 
 export const name = 'dsh-guard-plan-qc'
 export const inject = ['tools']
@@ -74,6 +75,16 @@ async function readMaterial(file: string | undefined, material: string | undefin
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
+  (ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+    if (typeof skillCtx.effect === 'function') {
+      skillCtx.effect(() => {
+        const dispose = registerPluginSkill(skillCtx)
+        return () => dispose?.()
+      }, 'guard-plan-qc.skill')
+    } else {
+      registerPluginSkill(skillCtx)
+    }
+  })
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,
