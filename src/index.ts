@@ -75,7 +75,7 @@ async function readMaterial(file: string | undefined, material: string | undefin
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal;
   (ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
     if (typeof skillCtx.effect === 'function') {
       skillCtx.effect(() => {
