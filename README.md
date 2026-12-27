@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -55,6 +55,11 @@ node samples/quickstart/run.mjs --json
 
 **首跑对话示例**：*「用 `guard_plan_qc` 核验我的劳保防护配置表，检查必填栏位、发放与有效截止日期逻辑及必配类别覆盖情况。」*
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **六条规则覆盖配置表核心维度**：核对必填三栏（`GP-001`）、数量正数解析（`GP-002`）、配置人数 × 每人基数推算（`GP-003`）、发放日期落于配置期间（`GP-004`）、有效截止日期晚于发放日期（`GP-005`）与必配类别覆盖（`GP-006`）。
@@ -94,7 +99,7 @@ node samples/quickstart/run.mjs --json
 
 ## 兼容性
 
-- **宿主与运行时**：DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0`、Node.js `>=24.9.0 <25`、包管理器 `pnpm@11.7.0`。
+- **宿主与运行时**：DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`、Node.js `>=24.9.0 <25`、包管理器 `pnpm@11.7.0`。
 - **变更记录**：版本演进与兼容调整见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 扩展与进阶
